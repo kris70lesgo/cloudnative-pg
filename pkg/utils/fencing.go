@@ -92,6 +92,10 @@ func setFencedInstances(object metav1.Object, data *stringset.Data) error {
 // AddFencedInstance adds the given server name to the FencedInstanceAnnotation annotation
 // returns an error if the instance was already fenced
 func AddFencedInstance(instanceName string, object metav1.Object) (bool, error) {
+	if instanceName == "" {
+		return false, errors.New("instance name cannot be empty")
+	}
+
 	fencedInstances, err := GetFencedInstances(object.GetAnnotations())
 	if err != nil {
 		return false, err

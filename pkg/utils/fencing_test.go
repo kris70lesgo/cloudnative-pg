@@ -36,6 +36,18 @@ var _ = Describe("Fencing annotation handling", func() {
 	}
 
 	When("An instance is already fenced", func() {
+		It("should allow removing an existing empty instance name", func() {
+			clusterMeta := metav1.ObjectMeta{
+				Annotations: map[string]string{
+					FencedInstanceAnnotation: jsonMarshal("", "cluster-example-1"),
+				},
+			}
+			modified, err := removeFencedInstance("", &clusterMeta)
+			Expect(err).NotTo(HaveOccurred())
+			Expect(modified).To(BeTrue())
+			Expect(clusterMeta.Annotations).
+				To(HaveKeyWithValue(FencedInstanceAnnotation, jsonMarshal("cluster-example-1")))
+		})
 		It("should correctly remove it when unfenced", func() {
 			clusterMeta := metav1.ObjectMeta{
 				Annotations: map[string]string{
@@ -76,6 +88,18 @@ var _ = Describe("Fencing annotation handling", func() {
 		})
 	})
 	When("An instance is not yet fenced", func() {
+		It("should reject an empty instance name without changing annotations", func() {
+			clusterMeta := metav1.ObjectMeta{
+				Annotations: map[string]string{
+					FencedInstanceAnnotation: jsonMarshal("cluster-example-2"),
+				},
+			}
+			modified, err := AddFencedInstance("", &clusterMeta)
+			Expect(err).To(HaveOccurred())
+			Expect(modified).To(BeFalse())
+			Expect(clusterMeta.Annotations).
+				To(HaveKeyWithValue(FencedInstanceAnnotation, jsonMarshal("cluster-example-2")))
+		})
 		It("should correctly fence it", func() {
 			clusterMeta := metav1.ObjectMeta{
 				Annotations: map[string]string{},
