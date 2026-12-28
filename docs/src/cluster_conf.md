@@ -91,12 +91,10 @@ Use this field only in case of
 
 ## ServiceAccount token mount
 
-The `automountServiceAccountToken` field of the cluster specification
-controls the automatic mount of the `ServiceAccount` token in the instance
-Pods and in the Jobs run by the operator. Setting it to `false` helps comply
-with admission policies enforced in hardened environments; the operator then
-mounts an equivalent projected volume so that the instance manager can keep
-working. See
+The operator disables automatic mounting of the `ServiceAccount` token on
+instance Pods and Jobs. It adds a projected volume for containers that need
+API access. The `Cluster` specification has no setting for automatic mounting.
+See
 ["Disabling the automatic mount of the ServiceAccount token"](security.md#disabling-the-automatic-mount-of-the-serviceaccount-token)
 for the details.
 
