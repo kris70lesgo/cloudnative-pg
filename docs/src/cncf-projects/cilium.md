@@ -191,12 +191,11 @@ spec:
       cnpg.io/cluster: cluster-example
   ingress:
     - fromEndpoints:
-        - labelSelector:
-            matchLabels:
-              role: backend
-            matchExpressions:
-              - key: io.kubernetes.pod.namespace
-                operator: Exists
+        - matchLabels:
+            role: backend
+          matchExpressions:
+            - key: io.kubernetes.pod.namespace
+              operator: Exists
       toPorts:
         - ports:
           - port: "5432"
